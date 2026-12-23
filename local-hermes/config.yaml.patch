@@ -1,0 +1,13 @@
+diff --git a/config.yaml b/config.yaml
+index 4faf1e8..bf4174a 100644
+--- a/config.yaml
++++ b/config.yaml
+@@ -453,7 +453,7 @@ _default_plugins_installed:
+   - qqbot
+   - weixin
+ model:
+-  default: opencode/glm-5.3-flash-free
++  default: opencode/deepseek-v4.1-flash-free
+   provider: opencode-free-acp
+   base_url: acp://opencode-free
+   api_mode: chat_completions
