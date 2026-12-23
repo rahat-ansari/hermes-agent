@@ -1,0 +1,5 @@
+model:
+  default: opencode/deepseek-v4.1-flash-free
+  provider: opencode-free-acp
+  base_url: acp://opencode-free
+  api_mode: chat_completions
