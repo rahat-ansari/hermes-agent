@@ -1,0 +1,489 @@
+_config_version: 59
+_left_core_installed:
+  - github-copilot
+  - homeassistant
+  - langfuse
+_left_core_scoped:
+  - homeassistant
+agent:
+  max_turns:
+  reasoning_effort: high
+  service_tier: ''
+approvals:
+  destructive_slash_confirm: true
+  mode: smart
+auth:
+  adopt_external_logins: true
+auxiliary:
+  curator:
+    model: ""
+    provider: auto
+browser:
+  allow_private_urls: false
+  cloud_provider: local
+  use_real_profile: false
+compression:
+  target_ratio: 0.2
+  proactive_prune_tokens: 30000
+  micro_compact: false
+delegation:
+  backend: default
+  reasoning_effort: ''
+display:
+  in_app_tips: true
+  in_app_tours: true
+  message_reactions: true
+  personality: 'technical'
+  pet:
+    enabled: true
+    slug: pet-package-zhizhi3-0
+    scale: 0.2
+fallback_providers:
+  - provider: llamacpp
+    model: gemma-4-E4B-it-Q4_K_M
+  - provider: openai-api
+    model: gpt-5.6-terra
+gateway:
+  multiplex_profiles: true
+  service_install_choice: install
+known_builtin_toolsets:
+  cli:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+    - yuanbao
+  cli-custom:
+    api: http://localhost:1234/v1
+    default_model: phi-4
+    key_env: HERMES_CLI_CUSTOM_API_KEY
+    models:
+      phi-4: {}
+    name: CLI custom endpoint
+    transport: chat_completions
+  whatsapp:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - context_engine
+    - cronjob
+    - delegation
+    - discord
+    - discord_admin
+    - file
+    - image_gen
+    - kanban
+    - memory
+    - session_search
+    - skills
+    - stt
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+    - yuanbao
+known_plugin_toolsets:
+  acp:
+    - homeassistant
+  cli:
+    - a2a
+    - allmodels_speech
+    - gowa
+    - homeassistant
+    - security
+  webhook:
+    - homeassistant
+  whatsapp:
+    - a2a
+    - homeassistant
+local_runtime:
+  enabled: true
+mcp_servers:
+  codebase-memory-mcp:
+    args:
+      - --transport
+      - stdio
+    command: C:/Users/Rahat/AppData/Local/hermes/bin/cbm/codebase-memory-mcp.exe
+    enabled: true
+  context7:
+    url: https://mcp.context7.com/mcp
+  firecrawl-lite:
+    args:
+      - -y
+      - firecrawl-lite-mcp-server
+    command: npx
+    enabled: false
+    env:
+      LLM_API_KEY: lm-studio
+      LLM_MODEL: microsoft/phi-4
+      LLM_PROVIDER_BASE_URL: http://localhost:1234/v1
+  hugging_face:
+    auth: oauth
+    enabled: false
+    url: https://huggingface.co/mcp
+memory:
+  provider: 'mnemosyne'
+  user_profile_enabled: true
+moa:
+  aggregator:
+    model: claude-fable-5.2
+    provider: copilot-acp
+  degraded_reference_policy: loud
+  enabled: true
+  fanout: user_turn
+  presets:
+    default:
+      aggregator:
+        model: claude-fable-5.2
+        provider: copilot-acp
+      degraded_reference_policy: loud
+      enabled: true
+      fanout: user_turn
+      max_tokens: 4096
+      reference_models:
+        - model: gpt-6-luna
+          provider: openai-codex
+          enabled: true
+        - model: claude-haiku-5.5
+          provider: copilot-acp
+          enabled: true
+  reference_models:
+    - enabled: true
+      model: gpt-6-luna
+      provider: openai-codex
+    - enabled: true
+      model: claude-haiku-5.5
+      provider: copilot-acp
+onboarding:
+  run:
+  seen:
+    busy_input_prompt: true
+    profile_build_offered: true
+platform_toolsets:
+  cli:
+    - a2a
+    - allmodels_speech
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - cronjob
+    - delegation
+    - file
+    - homeassistant
+    - image_gen
+    - kanban
+    - memory
+    - security
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - video
+    - video_gen
+    - vision
+    - web
+    - x_search
+  whatsapp:
+    - browser
+    - clarify
+    - code_execution
+    - computer_use
+    - connections
+    - cronjob
+    - delegation
+    - file
+    - image_gen
+    - memory
+    - session_search
+    - skills
+    - terminal
+    - todo
+    - tts
+    - vision
+    - web
+platforms:
+  telegram:
+    enabled: true
+  whatsapp:
+    enabled: true
+    extra:
+      bridge_port: 3001
+    home_channel:
+      chat_id: "<redacted>"
+      name: "<redacted>"
+      platform: whatsapp
+      user_id: "<redacted>"
+plugins:
+  disabled:
+    - web/openai_native
+  enabled:
+    - account-switcher
+    - advanced-delegation
+    - agent-importers
+    - antigravity-oauth
+    - blender
+    - bot-forge
+    - cliproxyapi-provider
+    - cognee
+    - composio-connections
+    - construct
+    - crew
+    - disk-cleanup
+    - elevenlabs-sound-effects
+    - fusion
+    - github-copilot
+    - google
+    - hermes-autonomous
+    - hermes-call-me
+    - hermes-cinema
+    - hermes-genui
+    - hermes-mobile-app-connector
+    - hermes-scout
+    - hermes-security
+    - hermes-speech
+    - hermes-teammates
+    - hindsight
+    - homeassistant
+    - honcho
+    - job-search
+    - langfuse
+    - mcp-serve
+    - mem0
+    - memory-wiki
+    - mnemosyne
+    - nerve
+    - nvidia-nvflare
+    - nvidia-skills
+    - nvidia-switchyard
+    - obsidian
+    - obsidian-memory
+    - opencode-free-acp
+    - provider-status
+    - puppetmaster-learn
+    - qqbot
+    - rea
+    - security-guidance
+    - supermemory
+    - tinyfish
+    - umt
+    - weixin
+  auto_apply: false
+providers:
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    discover_models: true
+    key_env: HERMES_CUSTOM_GEMINI_API_KEY
+    model: models/gemini-3.8-flash
+    models:
+      models/antigravity-preview-05-2026: {}
+      models/antigravity-preview-09-2026: {}
+      models/antigravity-preview-latest: {}
+      models/aqa: {}
+      models/deep-research-max-preview-04-2026: {}
+      models/deep-research-preview-04-2026: {}
+      models/deep-research-pro-preview-12-2025: {}
+      models/gemini-2.5-computer-use-preview-10-2025: {}
+      models/gemini-2.5-flash: {}
+      models/gemini-2.5-flash-image: {}
+      models/gemini-2.5-flash-lite: {}
+      models/gemini-2.5-flash-native-audio-latest: {}
+      models/gemini-2.5-flash-native-audio-preview-09-2025: {}
+      models/gemini-2.5-flash-native-audio-preview-12-2025: {}
+      models/gemini-2.5-flash-preview-tts: {}
+      models/gemini-2.5-pro: {}
+      models/gemini-2.5-pro-preview-tts: {}
+      models/gemini-3-flash-preview: {}
+      models/gemini-3-pro-image: {}
+      models/gemini-3-pro-image-preview: {}
+      models/gemini-3.1-flash-image: {}
+      models/gemini-3.1-flash-image-preview: {}
+      models/gemini-3.1-flash-lite: {}
+      models/gemini-3.1-flash-lite-image: {}
+      models/gemini-3.1-flash-lite-preview: {}
+      models/gemini-3.1-flash-live-preview: {}
+      models/gemini-3.1-flash-tts-preview: {}
+      models/gemini-3.1-pro-preview: {}
+      models/gemini-3.1-pro-preview-customtools: {}
+      models/gemini-3.5-flash: {}
+      models/gemini-3.5-flash-lite: {}
+      models/gemini-3.5-live-translate-preview: {}
+      models/gemini-3.5-transcribe: {}
+      models/gemini-3.5-transcribe-live: {}
+      models/gemini-3.6-flash: {}
+      models/gemini-3.7-flash: {}
+      models/gemini-3.8-flash: {}
+      models/gemini-3.8-flash-lite-tts: {}
+      models/gemini-3.8-flash-tts: {}
+      models/gemini-3.8-live: {}
+      models/gemini-3.8-live-extended-thinking: {}
+      models/gemini-4-argon: {}
+      models/gemini-4-carbon: {}
+      models/gemini-4-hydrogen: {}
+      models/gemini-decision-1: {}
+      models/gemini-embedding-001: {}
+      models/gemini-embedding-2: {}
+      models/gemini-embedding-2-preview: {}
+      models/gemini-flash-latest: {}
+      models/gemini-flash-lite-latest: {}
+      models/gemini-nano-banana-2.1: {}
+      models/gemini-omni-1.1-flash: {}
+      models/gemini-omni-1.2-flash: {}
+      models/gemini-omni-flash-preview: {}
+      models/gemini-pro-latest: {}
+      models/gemini-robotics-er-2-preview: {}
+      models/gemini-robotics-er-2-streaming-preview: {}
+      models/gemma-4-26b-a4b-it: {}
+      models/gemma-4-31b-it: {}
+      models/lyria-3-clip-preview: {}
+      models/lyria-3-pro-preview: {}
+      models/lyria-3.5: {}
+      models/lyria-realtime-exp: {}
+      models/nano-banana-pro-preview: {}
+    name: Gemini CLI with API Key
+  coarena:
+    name: Coarena
+    base_url: https://coarena.ai/api/v1
+    api: https://coarena.ai/api/v1
+    api_mode: chat_completions
+    key_env: COARENA_API_KEY
+    discover_models: true
+    default_model: deepseek-v4-1-flash-1017
+    model: deepseek-v4-1-flash-1017
+  unsloth-endpoints:
+    name: Unsloth  Endpoints
+    base_url: http://127.0.0.1:8888/v1
+    model: ollama/eriktonon/deepseek-v4.1-flash-1017:9b
+    discover_models: true
+    models:
+      ollama/eriktonon/deepseek-v4.1-flash-1017:9b: {}
+      Huihui-Qwen3.6-27B-Abliterated-Q4_K_M: {}
+      Jackrong/DeepSeek-V4.1-Flash-1017-Distill-Qwen-9B-GGUF: {}
+      DeepSeek-V4.1-Flash-1017-Distill-Qwen-9B-Q4_K_M: {}
+      lmstudio-community/gemma-4-E4B-it-GGUF: {}
+      gemma-4-E4B-it-Q4_K_M: {}
+      ollama/eriktonon/deepseek-v4.1-flash-1017:27b: {}
+      ollama/eriktonon/deepseek-v4.1-flash-1017:latest: {}
+      Huihui-Qwen3.5-9B-Abliterated-Q4_K_M: {}
+      lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-GGUF: {}
+      DeepSeek-R1-0528-Qwen3-8B-Q4_K_M: {}
+      mradermacher/Colibri_8b_v0.1-GGUF: {}
+      Colibri_8b_v0.1.Q4_K_S: {}
+      nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB: {}
+      Nemotron-3.5-Bolt-E4B-Q4_K_M: {}
+      lmstudio-community/phi-4-GGUF: {}
+      phi-4-Q4_K_M: {}
+    key_env: HERMES_PROVIDER_UNSLOTH_ENDPOINTS_4DBDD857_API_KEY
+  lm-endpoint:
+    name: LM Endpoint
+    base_url: http://127.0.0.1:11434/v1
+    model: microsoft/phi-4
+    discover_models: true
+    models:
+      microsoft/phi-4: {}
+      openai/gpt-oss-20b: {}
+      deepseek-v4.1-flash-1017-distill-qwen-9b: {}
+      google/gemma-4-e4b: {}
+      deepseek-r1-0528-qwen3-8b: {}
+      colibri_8b_v0.1: {}
+      nvidia-nemotron-3.5-bolt-e4b-4gb: {}
+      text-embedding-nomic-embed-text-v1.5: {}
+sessions:
+  auto_archive: false
+stt:
+  local:
+    model: base
+  streaming: false
+telemetry:
+  shared_metrics:
+    enabled: false
+    offer_version: 2
+    send: false
+terminal:
+  backend: local
+  cwd: '.'
+  font_family: CaskaydiaCove Nerd Font
+toolsets:
+  - hermes-cli
+update:
+  installs:
+    92e9f523ac6e1f69:
+      channel: stable
+      path: C:\Users\Rahat\AppData\Local\hermes\hermes-agent
+voice:
+  auto_tts: false
+  voice_chat_mode: chained
+wake_word:
+  enabled: false
+whatsapp:
+  unauthorized_dm_behavior: ignore
+timezone: ''
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
+model:
+  default: opencode/deepseek-v4.1-flash-free
+  provider: opencode-free-acp
+  base_url: acp://opencode-free
+  api_mode: chat_completions
+custom_providers:
+  - name: Local (127.0.0.1:8888)
+    base_url: http://127.0.0.1:8888/v1
+    key_env: HERMES_CUSTOM_127_0_0_1_8888_5C7EF3E0_API_KEY
+    model: ollama/eriktonon/deepseek-v4.1-flash-1017:9b
+    models:
+      strata-engine/Qwen4-35B-A3B-Strata: {}
+      AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF: {}
+      mradermacher/Colibri_8b_v0.1-GGUF: {}
+      Jackrong/DeepSeek-V4.1-Flash-1017-Distill-Qwen-9B-GGUF: {}
+      lmstudio-community/gpt-oss-20b-GGUF: {}
+      ollama/qwen3.8:27b: {}
+      unsloth/Qwen3.5-4B-MTP-GGUF: {}
+      ollama/eriktonon/deepseek-v4.1-flash-1017:9b: {}
+      DeepSeek-V4.1-Flash-1017-Distill-Qwen-9B-Q4_K_M: {}
+      gemma-4-E4B-it-Q4_K_M: {}
+      ollama/eriktonon/deepseek-v4.1-flash-1017:27b: {}
+      ollama/eriktonon/deepseek-v4.1-flash-1017:latest: {}
+      Huihui-Qwen3.5-9B-Abliterated-Q4_K_M: {}
+      DeepSeek-R1-0528-Qwen3-8B-Q4_K_M: {}
+      Nemotron-3.5-Bolt-E4B-Q4_K_M: {}
+      phi-4-Q4_K_M: {}
+    models_discovered: true
+local:
+  model:
+    provider: llama.cpp
+    context_length: 64000
+    name: eriktonon/deepseek-v4.1-flash-1017:9b
+context:
+  engine: nerve

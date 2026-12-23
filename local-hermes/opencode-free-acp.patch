@@ -1,0 +1,70 @@
+diff --git a/constants.py b/constants.py
+index 991c2d4..d55159c 100644
+--- a/constants.py
++++ b/constants.py
+@@ -5,17 +5,23 @@ from .launcher import resolve_opencode
+ 
+ VERSION = "0.4.0"
+ PROVIDER = "opencode-free-acp"
+-DEFAULT_MODEL = "opencode/glm-5.3-flash-free"
++DEFAULT_MODEL = "opencode/deepseek-v4.1-flash-free"
+ # Explicitly curated free IDs, never arbitrary strings ending in '-free'.
+ # ACP discovery intersects this list; inference checks live availability again.
++# Refreshed 2026-12-23 against OpenCode v2.6.5 `opencode models` and the live
++# ACP model catalog. The previous glm-5.3-flash-free and beam-free IDs are no
++# longer advertised by the installed OpenCode CLI.
+ FREE_MODELS = (
+     DEFAULT_MODEL,
+-    "opencode/deepseek-v4.1-flash-free",
++    "opencode/big-pickle",
++    "opencode/flint-v1.1-free",
++    "opencode/hy4-flash-free",
++    "opencode/iceman-free",
+     "opencode/mimo-v2.6-flash-free",
+-    "opencode/nemotron-3.5-super-vl-free",
++    "opencode/muse-ember-1.1-free",
+     "opencode/nemotron-3.5-lightning-free",
+-    "opencode/beam-free",
+-    "opencode/big-pickle",
++    "opencode/nemotron-3.5-super-vl-free",
++    "opencode/subq-savant-1.4-free",
+ )
+ WORKSPACE = Path(__file__).resolve().parent / "workspace"
+ 
+diff --git a/tests/fake_acp.py b/tests/fake_acp.py
+index 7664738..b543100 100644
+--- a/tests/fake_acp.py
++++ b/tests/fake_acp.py
+@@ -10,7 +10,7 @@ for stream in (sys.stdin, sys.stdout):
+         stream.reconfigure(encoding="utf-8")
+ 
+ SCENARIO = sys.argv[1] if len(sys.argv) > 1 else "normal"
+-MODEL = "opencode/glm-5.3-flash-free"
++MODEL = "opencode/deepseek-v4.1-flash-free"
+ values = {"mode": "plan", "model": "openai/paid-test-only"}
+ child = None
+ if SCENARIO == "descendant":
+diff --git a/workspace/opencode.json b/workspace/opencode.json
+index 2f0dd4d..582b8cd 100644
+--- a/workspace/opencode.json
++++ b/workspace/opencode.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "https://opencode.ai/config.json",
+-  "model": "opencode/glm-5.3-flash-free",
++  "model": "opencode/deepseek-v4.1-flash-free",
+   "default_agent": "build",
+   "snapshots": false,
+   "policies": [
+@@ -9,8 +9,8 @@
+     { "action": "tool.use", "resource": "*", "effect": "deny" }
+   ],
+   "agents": {
+-    "title": { "model": "opencode/glm-5.3-flash-free" },
+-    "summary": { "model": "opencode/glm-5.3-flash-free" },
+-    "compaction": { "model": "opencode/glm-5.3-flash-free" }
++    "title": { "model": "opencode/deepseek-v4.1-flash-free" },
++    "summary": { "model": "opencode/deepseek-v4.1-flash-free" },
++    "compaction": { "model": "opencode/deepseek-v4.1-flash-free" }
+   }
+ }

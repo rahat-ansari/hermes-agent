@@ -1,0 +1,16 @@
+# Hermes local runtime home: deny by default.
+# Only explicitly allowlisted local configuration/change artifacts are tracked.
+# Credentials, sessions, databases, caches, logs, backups, binaries, and the
+# nested hermes-agent checkout remain local-only.
+*
+
+!/.gitignore
+!/README.local.md
+
+# Sanitized backup of local changes (config diff + patched plugin snapshot)
+!/local-hermes/
+!local-hermes/**
+
+# Never track transient bytecode even inside allowlisted directories
+**/__pycache__/
+*.pyc
